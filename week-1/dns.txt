@@ -1,0 +1,51 @@
+[logitwit@localhost ~]$ dig google.com
+
+; <<>> DiG 9.18.33 <<>> google.com
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 58689
+;; flags: qr rd ra; QUERY: 1, ANSWER: 6, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; MBZ: 0x0005, udp: 1232
+;; QUESTION SECTION:
+;google.com.                    IN      A
+
+;; ANSWER SECTION:
+google.com.             5       IN      A       192.178.177.113
+google.com.             5       IN      A       192.178.177.139
+google.com.             5       IN      A       192.178.177.101
+google.com.             5       IN      A       192.178.177.102
+google.com.             5       IN      A       192.178.177.100
+google.com.             5       IN      A       192.178.177.138
+
+[logitwit@localhost ~]$ nslookup google.com
+Server:         192.168.179.2
+Address:        192.168.179.2#53
+
+Non-authoritative answer:
+Name:   google.com
+Address: 192.178.177.113
+Name:   google.com
+Address: 192.178.177.101
+Name:   google.com
+Address: 192.178.177.102
+Name:   google.com
+Address: 192.178.177.138
+Name:   google.com
+Address: 192.178.177.100
+Name:   google.com
+Address: 192.178.177.139
+Name:   google.com
+Address: 2404:6800:4013:807::64
+Name:   google.com
+Address: 2404:6800:4013:807::8b
+Name:   google.com
+Address: 2404:6800:4013:807::71
+Name:   google.com
+Address: 2404:6800:4013:807::8a
+
+
+Runnign DIG on google.com, it returned with NOERROR, and the returning flags are qr (response), rd (recursion desired) and ra (recursion available) with 1 question, 6 answers, 0 authority records and 1 additional record. upon questioning google.com for for its IPv4 addresses (IN A) record, the answer section  retuns six A records, each with a 5-second cache TTL. The total lookup took 13 msec. 
+
+Running nslookup on google.com requests a DNS query to server 192.168.179.2 @ address 192.168.179.2 at port 53 whish is my VMWare’s vmnet8 NAT Gateway acting as the DNS resolver @ port 53. The non-authorative answer probably measn that the reply came from a caching resolver rather than google’s own name servers. The lookup returned 6 IPv4 (A) and 4 IPv6 (AAAA) addresses.
