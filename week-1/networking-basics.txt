@@ -48,3 +48,16 @@ host bits - 32-27 = 6
 subnet mask - 255.255.255.192 (128+64 = 192)
 total addresses - 2^6 = 64
 usable - 2^6-2 = 62
+
+network and broadcast address : 192.168.1.70/26
+/26 has 6 host bits, each subnet block is in the 4th octet && had size 2^6 = 64
+so each /26 blocks inside 192.168.1.0/24 in difference of 65 is:
+192.168.1.0 - 192.168.1.63
+192/168.1.64 - 192.168.1.127 <--- 70 lands here
+192.168.1.128 - 192.168.1.191
+192.168.1.192 - 192.168.1.255
+
+now, first address in the block is netwrok address, and the last is the broadcast address.
+network address : 192.168.1.64
+broadcast address: 192.168.1.127
+usable hosts: 192.168.1.65 - 192.168.1.126 range (62 usuable hosts)
