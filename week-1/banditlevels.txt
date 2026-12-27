@@ -1,0 +1,73 @@
+current bandit level : 25
+
+level:1
+just use cat readme
+
+level2:
+you can press TAB and find the file or use cat ./- or cat < -
+
+level3:
+again you can press TAB and find the file or use cat "./filename" if it has -- thast could be confused as flags
+
+level4:
+again you can use TAB or find it using ls -la and then cat it
+
+level5:
+use the file command to inspect file types and find it
+
+level6:
+use the find command and use flags relvant to findinfg the file like -type and -size flags
+
+level7:
+again, use find command and use the -user and -group flags
+
+level8:
+you can nano the file, ctrl+f and search 'millionth' and find the password or directly grep it
+
+level9:
+use the sort command first and then the uniq command to find the uniq value
+
+level10:
+you can use the nano ctrl+f trick here too or use strings and grep
+
+lvel11:
+use base65 to decode the file
+
+level12:
+translate the characters using tr command
+
+level13:
+very monotonus room, make a temp directory and reverse the hexdump using xxd and loop using file command until ascii or continue decompressing using gzip, bzip2 and targeting
+
+level14:
+ssh locaclly into bandit14 in port 2220 using -1, then cat the passworrd
+
+level15:
+send the password into nc on port 30000 to localhost using the `|` thing
+
+level16:
+using openssl with the flag -ign_eof so the input doesnt close the session before the reply arrives.
+
+level17:
+first get all open ssl ports using nmap -sV and save the returned RSA key using chmod 600
+
+level18:
+use diff command (learnt ts in LabEx)
+
+level19:
+using a remote command to ssh so that bypasses the .bashrc logout
+
+level20:
+suid execute with file owner privileges, so pass command as arguement
+
+level21:
+start my own nc listener feeding level's password then point suconnect to that port
+
+level22:
+cron config then shell script then the output file in /temp
+
+level23:
+find exact MD5 filename by swapping $(whoami) with next level
+
+level24:
+create a /tmp/ folder and use a script to copy the password directory as the cron script deleted all bandit23 owned files.
