@@ -1,0 +1,50 @@
+respective outputs:
+
+[logitwit@localhost ~]$ ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute
+       valid_lft forever preferred_lft forever
+2: ens160: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+    link/ether 00:0c:29:9c:47:df brd ff:ff:ff:ff:ff:ff
+    altname enp3s0
+    altname enx000c299c47df
+    inet 192.168.179.128/24 brd 192.168.179.255 scope global dynamic noprefixroute ens160
+       valid_lft 1735sec preferred_lft 1735sec
+    inet6 fe80::20c:29ff:fe9c:47df/64 scope link noprefixroute
+       valid_lft forever preferred_lft forever
+
+
+[logitwit@localhost ~]$ ip route
+default via 192.168.179.2 dev ens160 proto dhcp src 192.168.179.128 metric 100
+192.168.179.0/24 dev ens160 proto kernel scope link src 192.168.179.128 metric 100
+
+[logitwit@localhost ~]$ ss -tuln
+Netid   State    Recv-Q   Send-Q     Local Address:Port      Peer Address:Port
+udp     UNCONN   0        0              127.0.0.1:323            0.0.0.0:*
+udp     UNCONN   0        0                  [::1]:323               [::]:*
+tcp     LISTEN   0        128              0.0.0.0:22             0.0.0.0:*
+tcp     LISTEN   0        128                 [::]:22                [::]:*
+
+
+the vm ipv4 address is 192.168.179.128/24 on ens160, leased through the dhcp on my vmware's vmnet8 NAT network. its not routable on the public internet, vmware translates it via NAT when i reach external hosts. the /24 prefix sets 192.168.179.0 as the network address & the 192.168.179.225 as the broadcast address
+the fe80::20c:29ff:fe9c:47df/64 on ens160 is the ipv6 addressed given by my virtual MAC.
+loopback addresses 127.0.0.1/8 and ::1/128 on lo is the virtual machine to self interface for local services taht communicate internally without requiring to touch the network card.
+192.168.179.2 via ens160 is my default gateway and any packet that is targeting an ip outside my 192.168.179.0/24 range gets forwarded here.
+0.0.0.0:22 & [::]:22 (LISTEN) is the TCP port where my openssh server is listening.
+127.0.0.1:323 & [::1]:323 (UNCONN) ong i have no idea wtf this is
+
+no of hosts fitting in /24 are:
+host bits: 32-24 = 8
+subnet mask: 255.255.255.0
+total addresses: 2^8 = 256
+usable host addresses: 2^8 - 2 = 254
+
+likewise,
+no of hots fitting in /26
+host bits - 32-27 = 6
+subnet mask - 255.255.255.192 (128+64 = 192)
+total addresses - 2^6 = 64
+usable - 2^6-2 = 62
